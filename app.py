@@ -13,7 +13,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from PyQt6.QtWidgets import (
-    QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
+    QApplication, QMainWindow, QWidget, QVBoxLayout,
     QLabel, QComboBox, QPushButton, QProgressBar,
     QListWidget, QListWidgetItem, QGroupBox, QFormLayout, QSpinBox,
     QStatusBar, QAbstractItemView, QMessageBox

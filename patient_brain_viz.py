@@ -5,9 +5,7 @@ import sys
 sys.path.append('./vep')
 
 from upenn_loader import UPennLoader
-import numpy as np
 import plotly.graph_objects as go
-import pandas as pd
 
 def create_patient_brain_3d(patient_id):
     """Create 3D brain with electrodes for one patient"""

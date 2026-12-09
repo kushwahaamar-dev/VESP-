@@ -15,7 +15,7 @@ import logging
 import numpy as np
 import sys
 
-from vep.config import sim_config, physics_config
+from vep.config import sim_config
 from vep.anatomy import BrainAnatomy
 from vep.simulator import Simulator
 from vep.visualizer import BrainVisualizer
@@ -131,12 +131,9 @@ def main():
             simulator.save_checkpoint(args.save_checkpoint, time, data, onset_times)
     
     # Stats
-    n_recruited = np.sum(onset_times > 0)
+    n_recruited = np.sum(onset_times >= 0)
     logger.info(f"  Recruited: {n_recruited}/{anatomy.n_regions} regions")
     logger.info(f"  Activity range: [{data.min():.2f}, {data.max():.2f}]")
-    
-    # ==================== 4. GENERATE REPORT ====================
-    logger.info("[4/4] Generating visualization...")
     
     # ==================== 4. GENERATE REPORT ====================
     logger.info("[4/4] Generating visualization...")

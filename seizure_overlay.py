@@ -7,7 +7,6 @@ sys.path.append('./vep')
 from upenn_loader import UPennLoader
 import numpy as np
 import plotly.graph_objects as go
-import pandas as pd
 
 def visualize_seizure_on_brain(patient_id):
     """Show seizure activity overlaid on electrode positions"""

@@ -10,6 +10,8 @@ import numpy as np
 import zipfile
 import logging
 
+from vep_core._domain import expand_region_code, resolve_region_mapping_filename
+
 logger = logging.getLogger(__name__)
 
 # Default data root (local extended dataset)
@@ -165,65 +167,21 @@ class BrainAnatomy:
     
     def _load_region_mapping(self, resolution):
         """Load vertex-to-region mapping."""
-        mapping_files = {
-            '16k': {
-                76: 'regionMapping_16k_76.txt',
-                192: 'regionMapping_16k_192.txt',
-            },
-            '80k': {
-                80: 'regionMapping_80k_80.txt',
-            }
-        }
-        
-        if self.species == "macaque":
-            mapping_file = os.path.join(self.data_root, 'macaque_v3', 'regionMapping_147k_84.txt')
-        else:
-            # Find best matching mapping
-            res_mappings = mapping_files.get(resolution, {})
-            fname = res_mappings.get(self.atlas_regions)
-            
-            if fname:
-                mapping_file = os.path.join(self.data_root, 'regionMapping', fname)
-            else:
-                mapping_file = None
-        
+        rel_path = resolve_region_mapping_filename(self.species, resolution, self.atlas_regions)
+        mapping_file = os.path.join(self.data_root, rel_path) if rel_path else None
+
         if mapping_file and os.path.exists(mapping_file):
             self.region_mapping = np.loadtxt(mapping_file, dtype=int)
         else:
-            # Create dummy mapping if file missing or undefined
             if mapping_file:
                 logger.warning(f"Region mapping file missing: {mapping_file}")
             else:
                 logger.warning(f"No region mapping for {self.atlas_regions} regions @ {resolution}")
-                
             self.region_mapping = np.full(len(self.vertices), -1, dtype=int)
-    
+
     def get_region_name(self, code):
         """Expand region code to full anatomical name."""
-        if self.species == "macaque":
-            return code  # Macaque labels are already descriptive
-        
-        # Hemisphere
-        if code.startswith('r'):
-            hemi, body = "Right", code[1:]
-        elif code.startswith('l'):
-            hemi, body = "Left", code[1:]
-        else:
-            hemi, body = "", code
-        
-        # Region lookup
-        names = {
-            'AMYG': 'Amygdala', 'HC': 'Hippocampus', 'PHC': 'Parahippocampal',
-            'V1': 'Primary Visual', 'V2': 'Secondary Visual',
-            'M1': 'Primary Motor', 'S1': 'Primary Sensory',
-            'PFC': 'Prefrontal', 'OFC': 'Orbitofrontal',
-            'STC': 'Superior Temporal', 'ITC': 'Inferior Temporal',
-            'CC': 'Cingulate', 'INS': 'Insula',
-            'Thal': 'Thalamus', 'Put': 'Putamen', 'Caud': 'Caudate'
-        }
-        
-        region = names.get(body, body)
-        return f"{hemi} {region}".strip()
+        return expand_region_code(code, species=self.species, style="vep")
     
     def get_full_labels(self):
         """Get expanded labels for all regions."""

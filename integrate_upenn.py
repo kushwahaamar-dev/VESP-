@@ -6,7 +6,6 @@ import sys
 sys.path.append('./vep')
 
 from upenn_loader import UPennLoader
-import numpy as np
 import matplotlib.pyplot as plt
 
 def main():
