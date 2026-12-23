@@ -29,9 +29,12 @@ def main():
     data = np.load(checkpoint_path, allow_pickle=True)
     
     time = data['time']
-    activity = data['data']
+    lfp_data = data['data']
     onset_times = data['onset_times']
     x0_values = data['x0_values']
+    
+    # Load x1_data if available (new format), otherwise None
+    x1_data = data['x1_data'] if 'x1_data' in data else None
     
     # Load anatomy
     atlas = int(data['atlas'])
@@ -47,7 +50,7 @@ def main():
     # Launch native viewer
     from vep.native import NativeVisualizer
     visualizer = NativeVisualizer(anatomy)
-    visualizer.show(time, activity, onset_times, x0_values)
+    visualizer.show(time, lfp_data, onset_times, x0_values, x1_data=x1_data)
 
 
 if __name__ == "__main__":

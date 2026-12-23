@@ -1,20 +1,22 @@
-.PHONY: install test run docker-build clean
+PYTHON := ./tvb_env/bin/python
+# Globally installed pytest plugins in this environment pull in undeclared
+# dependencies, so autoloading is disabled for a clean run.
+PYTEST := PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest
 
-install:
-	pip install -r requirements.txt
+.PHONY: test lint check patient-hup185 clean
 
 test:
-	export PYTHONPATH=$$PYTHONPATH:. && pytest tests/
+	$(PYTEST) tests/
 
-run:
-	python main_pipeline.py --duration 4000 --output VEP_Report.html
+lint:
+	$(PYTHON) -m ruff check --select F,E9 vep/ tests/ patient_pipeline.py
 
-docker-build:
-	docker-compose build
+check: lint test
 
-docker-run:
-	docker-compose up
+patient-hup185:
+	$(PYTHON) patient_pipeline.py --patient HUP185 --duration 6000 \
+		--output reports/HUP185.html
 
 clean:
-	rm -f *.html *.npz
-	rm -rf __pycache__
+	find . -name '__pycache__' -type d -prune -exec rm -rf {} +
+	rm -rf .pytest_cache

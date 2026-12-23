@@ -51,10 +51,10 @@ class SimulationWorker(QThread):
             anatomy.load_cortex(resolution=self.cortex)
             self.progress.emit(30)
             
-            # Run simulation
+            # Run simulation (returns: time, lfp, x1_data, onset_times)
             self.status.emit(f"Simulating {self.duration}ms...")
             simulator = Simulator(anatomy)
-            time, data, onset_times = simulator.run(self.ez_indices, duration=self.duration)
+            time, lfp, x1_data, onset_times = simulator.run(self.ez_indices, duration=self.duration)
             x0_values = simulator.model.x0.copy()
             self.progress.emit(90)
             
@@ -65,7 +65,8 @@ class SimulationWorker(QThread):
             result = {
                 'anatomy': anatomy,
                 'time': time,
-                'data': data,
+                'data': lfp,           # LFP signal (-x1 + x2)
+                'x1_data': x1_data,    # Raw x1 for visualization
                 'onset_times': onset_times,
                 'x0_values': x0_values
             }
@@ -281,6 +282,7 @@ class VEPConfigWindow(QMainWindow):
             checkpoint_path,
             time=self.result['time'],
             data=self.result['data'],
+            x1_data=self.result['x1_data'],
             onset_times=self.result['onset_times'],
             x0_values=self.result['x0_values'],
             atlas=self._get_atlas_value(),
