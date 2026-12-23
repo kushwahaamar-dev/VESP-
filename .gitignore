@@ -8,3 +8,6 @@ simulation_output/
 .ipynb_checkpoints/
 .pytest_cache/
 datasets/
+
+# about 400 MB, see README
+tvb_data/

@@ -169,7 +169,7 @@ The **propagation zone (PZ)** is automatically identified as the strongest struc
 
 ### 2. Extended TVB Dataset (Local)
 
-The complete brain atlas data is located locally at:
+The brain atlas data is about 400 MB, so it is not in this repository. It comes from [The Virtual Brain's tvb-data project](https://github.com/the-virtual-brain/tvb-data). Place it at:
 
 ```
 tvb_data/tvb_data/
