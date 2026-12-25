@@ -17,20 +17,6 @@ logger = logging.getLogger(__name__)
 # Default data root (local extended dataset)
 DEFAULT_DATA_ROOT = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'tvb_data', 'tvb_data')
 
-# Available atlas configurations
-ATLAS_OPTIONS = {
-    # Human atlases
-    66:  {'conn': 'connectivity_66.zip',  'mesh': 'cortex_16384.zip', 'mapping': 'regionMapping_16k_76.txt'},
-    68:  {'conn': 'connectivity_68.zip',  'mesh': 'cortex_16384.zip', 'mapping': 'regionMapping_16k_76.txt'},
-    76:  {'conn': 'connectivity_76.zip',  'mesh': 'cortex_16384.zip', 'mapping': 'regionMapping_16k_76.txt'},
-    80:  {'conn': 'connectivity_80.zip',  'mesh': 'cortex_80k.zip',   'mapping': 'regionMapping_80k_80.txt'},
-    96:  {'conn': 'connectivity_96.zip',  'mesh': 'cortex_16384.zip', 'mapping': 'regionMapping_16k_76.txt'},
-    192: {'conn': 'connectivity_192.zip', 'mesh': 'cortex_16384.zip', 'mapping': 'regionMapping_16k_192.txt'},
-    998: {'conn': 'connectivity_998.zip', 'mesh': 'cortex_80k.zip',   'mapping': 'regionMapping_80k_80.txt'},
-    # Macaque
-    84:  {'conn': 'macaque_v3/connectivity_84.zip', 'mesh': 'macaque_v3/surface_147k.zip', 'mapping': 'macaque_v3/regionMapping_147k_84.txt'},
-}
-
 
 class BrainAnatomy:
     """Container for brain structural data."""
