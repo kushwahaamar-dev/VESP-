@@ -25,7 +25,6 @@ def main():
     
     print(f"Loading checkpoint: {checkpoint_path}")
     
-    # Load data
     data = np.load(checkpoint_path, allow_pickle=True)
     
     time = data['time']
@@ -33,7 +32,6 @@ def main():
     onset_times = data['onset_times']
     x0_values = data['x0_values']
     
-    # Load anatomy
     atlas = int(data['atlas'])
     cortex = str(data['cortex'])
     
@@ -44,7 +42,6 @@ def main():
     
     print(f"Loaded: {atlas} regions, {len(time)} time points")
     
-    # Launch native viewer
     from vep.native import NativeVisualizer
     visualizer = NativeVisualizer(anatomy)
     visualizer.show(time, activity, onset_times, x0_values)

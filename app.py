@@ -42,7 +42,6 @@ class SimulationWorker(QThread):
             from vep.anatomy import BrainAnatomy
             from vep.simulator import Simulator
             
-            # Load anatomy
             self.status.emit("Loading brain anatomy...")
             self.progress.emit(10)
             
@@ -51,7 +50,6 @@ class SimulationWorker(QThread):
             anatomy.load_cortex(resolution=self.cortex)
             self.progress.emit(30)
             
-            # Run simulation
             self.status.emit(f"Simulating {self.duration}ms...")
             simulator = Simulator(anatomy)
             time, data, onset_times = simulator.run(self.ez_indices, duration=self.duration)
@@ -61,7 +59,6 @@ class SimulationWorker(QThread):
             self.status.emit("Complete!")
             self.progress.emit(100)
             
-            # Package results
             result = {
                 'anatomy': anatomy,
                 'time': time,
@@ -94,13 +91,11 @@ class VEPConfigWindow(QMainWindow):
         QTimer.singleShot(200, self._load_region_list)
         
     def _setup_ui(self):
-        """Build the UI."""
         central = QWidget()
         self.setCentralWidget(central)
         layout = QVBoxLayout(central)
         layout.setSpacing(15)
         
-        # Title
         title = QLabel("VEP Configuration")
         title.setFont(QFont("Arial", 20, QFont.Weight.Bold))
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -111,7 +106,6 @@ class VEPConfigWindow(QMainWindow):
         subtitle.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(subtitle)
         
-        # Atlas Group
         atlas_group = QGroupBox("Brain Atlas")
         atlas_form = QFormLayout(atlas_group)
         
@@ -127,7 +121,6 @@ class VEPConfigWindow(QMainWindow):
         
         layout.addWidget(atlas_group)
         
-        # Simulation Group
         sim_group = QGroupBox("Simulation")
         sim_form = QFormLayout(sim_group)
         
@@ -140,7 +133,6 @@ class VEPConfigWindow(QMainWindow):
         
         layout.addWidget(sim_group)
         
-        # EZ Regions Group
         ez_group = QGroupBox("Epileptogenic Zones (EZ)")
         ez_layout = QVBoxLayout(ez_group)
         
@@ -155,7 +147,6 @@ class VEPConfigWindow(QMainWindow):
         
         layout.addWidget(ez_group)
         
-        # Run Button
         self.run_btn = QPushButton("▶  Run Simulation")
         self.run_btn.setStyleSheet("""
             QPushButton {
@@ -177,14 +168,12 @@ class VEPConfigWindow(QMainWindow):
         self.run_btn.clicked.connect(self._run_simulation)
         layout.addWidget(self.run_btn)
         
-        # Progress
         self.progress_bar = QProgressBar()
         self.progress_bar.setVisible(False)
         layout.addWidget(self.progress_bar)
         
         layout.addStretch()
         
-        # Status bar
         self.status_bar = QStatusBar()
         self.setStatusBar(self.status_bar)
         self.status_bar.showMessage("Ready. Configure settings and click Run.")
@@ -215,12 +204,10 @@ class VEPConfigWindow(QMainWindow):
             self.status_bar.showMessage(f"Error loading regions: {e}")
             
     def _get_atlas_value(self):
-        """Parse atlas dropdown value."""
         text = self.atlas_combo.currentText()
         return int(text.split()[0])
     
     def _get_cortex_value(self):
-        """Get cortex resolution."""
         return self.cortex_combo.currentText()
     
     def _get_ez_indices(self):
@@ -259,13 +246,11 @@ class VEPConfigWindow(QMainWindow):
         
         self.result = result
         
-        # Count recruited regions
         recruited = np.sum(result['onset_times'] > 0)
         total = result['anatomy'].n_regions
         
         self.status_bar.showMessage(f"Done! {recruited}/{total} regions recruited. Launching viewer...")
         
-        # Launch native PyVista viewer in a separate process
         QTimer.singleShot(500, self._launch_viewer)
         
     def _launch_viewer(self):
@@ -304,13 +289,11 @@ class VEPConfigWindow(QMainWindow):
         
 
 def main():
-    # Set environment for Qt
     os.environ['QT_AUTO_SCREEN_SCALE_FACTOR'] = '1'
     
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
     
-    # Dark theme
     from PyQt6.QtGui import QPalette, QColor
     palette = QPalette()
     palette.setColor(QPalette.ColorRole.Window, QColor(45, 45, 45))
