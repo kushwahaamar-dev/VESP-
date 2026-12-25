@@ -61,7 +61,7 @@ class BrainVisualizer:
         full_labels = self.anatomy.get_full_labels()
         
         # Determine region status
-        is_ez = x0_values > physics_config.x0_healthy
+        is_ez = x0_values >= physics_config.x0_ez
         is_pz = (onset_times > 0) & (~is_ez)
         is_healthy = ~is_ez & ~is_pz
         

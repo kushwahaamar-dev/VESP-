@@ -40,7 +40,7 @@ class NativeVisualizer:
         logger.info("Launching native high-performance viewer...")
         
         # Identify EZ, PZ, and healthy regions
-        is_ez = x0_values > physics_config.x0_healthy
+        is_ez = x0_values >= physics_config.x0_ez
         ez_indices = np.where(is_ez)[0]
         pz_indices = np.where((onset_times > 0) & ~is_ez)[0]
         healthy_indices = np.where((onset_times <= 0) & ~is_ez)[0]
